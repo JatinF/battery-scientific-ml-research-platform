@@ -1,0 +1,51 @@
+datasets:
+  nasa_aging:
+    name: "NASA PCoE Battery Aging Dataset"
+    source_url: "https://phm-datasets.s3.amazonaws.com/NASA/5.+Battery+Data+Set.zip"
+    chemistry: "LCO/Graphite (18650)"
+    nominal_capacity_ah: 2.0
+    eol_soh_threshold_pct: 70.0
+    sign_convention: "positive_discharge"
+    priority: "P0"
+    cells: ["B0005", "B0006", "B0007", "B0018"]
+  nasa_randomized:
+    name: "NASA Randomized Battery Usage Dataset"
+    source_url: "https://phm-datasets.s3.amazonaws.com/NASA/11.+Randomized+Battery+Usage+Data+Set.zip"
+    chemistry: "LCO/Graphite (18650)"
+    nominal_capacity_ah: 2.1
+    eol_soh_threshold_pct: 80.0
+    sign_convention: "positive_discharge"
+    priority: "P0"
+  calce:
+    name: "CALCE Battery Research Group Dataset"
+    source_url: "https://calce.umd.edu/battery-data"
+    chemistry: "LCO/Graphite (CS2/CX2 prismatic)"
+    nominal_capacity_ah: 1.1
+    eol_soh_threshold_pct: 80.0
+    sign_convention: "positive_discharge"
+    priority: "P0"
+  matr_severson:
+    name: "Severson / MATR Fast-Charging Dataset"
+    source_url: "https://data.matr.io/1/projects/5c48dd2bc625d700019f3204"
+    chemistry: "LFP/Graphite (A123 APR18650M1A)"
+    nominal_capacity_ah: 1.1
+    eol_soh_threshold_pct: 80.0
+    sign_convention: "positive_discharge"
+    priority: "P1"
+  hust:
+    name: "HUST Battery Dataset"
+    source_url: "https://data.mendeley.com/datasets/nsc7hnsg4s/2"
+    chemistry: "LFP/Graphite (A123)"
+    nominal_capacity_ah: 1.1
+    eol_soh_threshold_pct: 80.0
+    sign_convention: "positive_discharge"
+    priority: "P1"
+  pybamm_thevenin:
+    name: "PyBaMM / ECM Physics-Simulated Dataset"
+    source_url: "local://pybamm_thevenin"
+    chemistry: "NMC/Graphite (simulated)"
+    nominal_capacity_ah: 2.0
+    eol_soh_threshold_pct: 80.0
+    sign_convention: "positive_discharge"
+    priority: "P1"
+    is_simulated: true

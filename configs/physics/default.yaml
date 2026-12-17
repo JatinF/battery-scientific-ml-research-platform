@@ -1,0 +1,42 @@
+physics:
+  sign_convention: "positive_discharge"
+  chemistry_profiles:
+    LCO_18650:
+      nominal_capacity_ah: 2.0
+      v_min: 2.5
+      v_max: 4.2
+      r0_ohm: 0.045
+      r1_ohm: 0.025
+      c1_farad: 1800.0
+      thermal_mass_j_per_k: 42.0
+      heat_transfer_w_per_k: 0.08
+      ambient_temp_c: 24.0
+    LFP_18650:
+      nominal_capacity_ah: 1.1
+      v_min: 2.0
+      v_max: 3.6
+      r0_ohm: 0.018
+      r1_ohm: 0.012
+      c1_farad: 2400.0
+      thermal_mass_j_per_k: 38.0
+      heat_transfer_w_per_k: 0.09
+      ambient_temp_c: 30.0
+    NMC_21700:
+      nominal_capacity_ah: 4.8
+      v_min: 2.5
+      v_max: 4.2
+      r0_ohm: 0.022
+      r1_ohm: 0.015
+      c1_farad: 3200.0
+      thermal_mass_j_per_k: 65.0
+      heat_transfer_w_per_k: 0.11
+      ambient_temp_c: 25.0
+  loss_weights:
+    lambda_voltage: 0.25
+    lambda_conservation: 0.20
+    lambda_degradation: 0.15
+    lambda_bounds: 0.30
+    lambda_regularization: 0.0001
+  degradation:
+    allow_recovery_tolerance_pct: 1.5
+    eol_soh_pct: 80.0

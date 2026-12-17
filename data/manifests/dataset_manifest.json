@@ -1,0 +1,21 @@
+{
+  "dataset_name": "pybamm_thevenin_sim",
+  "source_url": "local://pybamm_thevenin",
+  "provenance": "physics_simulated",
+  "chemistry": "LCO/Graphite",
+  "n_cells": 8,
+  "n_cycles": 320,
+  "sign_convention": "positive_discharge",
+  "sha256": "",
+  "notes": "Physics-simulated ECM + lumped thermal dataset; not measured experimental data.",
+  "cell_ids": [
+    "PYBAMM_THEVENIN_SIM_C01",
+    "PYBAMM_THEVENIN_SIM_C02",
+    "PYBAMM_THEVENIN_SIM_C03",
+    "PYBAMM_THEVENIN_SIM_C04",
+    "PYBAMM_THEVENIN_SIM_C05",
+    "PYBAMM_THEVENIN_SIM_C06",
+    "PYBAMM_THEVENIN_SIM_C07",
+    "PYBAMM_THEVENIN_SIM_C08"
+  ]
+}

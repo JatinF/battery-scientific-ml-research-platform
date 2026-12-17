@@ -1,0 +1,43 @@
+suite: "ablation_suite"
+base_config: "configs/models/batteryfusion.yaml"
+ablations:
+  - id: "ABL-001"
+    name: "no_physics_loss"
+    removed_component: "Physics loss"
+    overrides: { physics_loss_enabled: false }
+  - id: "ABL-002"
+    name: "no_attention"
+    removed_component: "Attention mechanism"
+    overrides: { use_attention: false }
+  - id: "ABL-003"
+    name: "no_temperature_features"
+    removed_component: "Temperature features"
+    overrides: { drop_feature_groups: ["temperature"] }
+  - id: "ABL-004"
+    name: "no_impedance_features"
+    removed_component: "Impedance features"
+    overrides: { drop_feature_groups: ["impedance"] }
+  - id: "ABL-005"
+    name: "no_physics_encoder"
+    removed_component: "Physics encoder"
+    overrides: { use_physics_encoder: false }
+  - id: "ABL-006"
+    name: "no_cross_attention"
+    removed_component: "Cross-attention fusion"
+    overrides: { use_cross_attention: false }
+  - id: "ABL-007"
+    name: "no_self_supervised_pretraining"
+    removed_component: "Self-supervised pretraining"
+    overrides: { use_pretrained_encoder: false }
+  - id: "ABL-008"
+    name: "no_regularization"
+    removed_component: "Regularization"
+    overrides: { dropout: 0.0, weight_decay: 0.0 }
+  - id: "ABL-009"
+    name: "no_multitask"
+    removed_component: "Multitask learning"
+    overrides: { use_multitask: false }
+  - id: "ABL-010"
+    name: "no_uncertainty"
+    removed_component: "Uncertainty estimation"
+    overrides: { use_uncertainty: false }

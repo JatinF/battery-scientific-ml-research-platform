@@ -1,0 +1,98 @@
+{
+  "timestamp_utc": "2026-12-17T06:52:13.157732+00:00",
+  "provenance": "physics_simulated",
+  "seed": 42,
+  "epochs": 8,
+  "ablations": [
+    {
+      "ablation_id": "FULL",
+      "description": "Full BatteryFusion",
+      "soh_mae_pp": 0.7948196411132813,
+      "soc_mae_pp": 0.3427279967814415,
+      "rul_mae_cycles": NaN,
+      "physics_violation_rate": 0.0,
+      "n_params": 94344
+    },
+    {
+      "ablation_id": "ABL-001",
+      "description": "No physics loss",
+      "soh_mae_pp": 0.8058212280273438,
+      "soc_mae_pp": 0.33811459355053597,
+      "rul_mae_cycles": NaN,
+      "physics_violation_rate": 0.0,
+      "n_params": 94344
+    },
+    {
+      "ablation_id": "ABL-002",
+      "description": "No attention mechanism",
+      "soh_mae_pp": 0.9284666061401368,
+      "soc_mae_pp": 0.3533552307635277,
+      "rul_mae_cycles": NaN,
+      "physics_violation_rate": 0.0,
+      "n_params": 35720
+    },
+    {
+      "ablation_id": "ABL-003",
+      "description": "No temperature features",
+      "soh_mae_pp": 0.410688591003418,
+      "soc_mae_pp": 0.46623796336350143,
+      "rul_mae_cycles": NaN,
+      "physics_violation_rate": 0.0,
+      "n_params": 94344
+    },
+    {
+      "ablation_id": "ABL-004",
+      "description": "No impedance features",
+      "soh_mae_pp": 1.0142579078674316,
+      "soc_mae_pp": 0.26038822606203255,
+      "rul_mae_cycles": NaN,
+      "physics_violation_rate": 0.0,
+      "n_params": 94344
+    },
+    {
+      "ablation_id": "ABL-005",
+      "description": "No physics encoder",
+      "soh_mae_pp": 0.7019224166870117,
+      "soc_mae_pp": 0.39479487612840825,
+      "rul_mae_cycles": NaN,
+      "physics_violation_rate": 0.0,
+      "n_params": 94344
+    },
+    {
+      "ablation_id": "ABL-006",
+      "description": "No cross-attention fusion",
+      "soh_mae_pp": 0.9411374092102051,
+      "soc_mae_pp": 0.4226740699261159,
+      "rul_mae_cycles": NaN,
+      "physics_violation_rate": 0.0,
+      "n_params": 77704
+    },
+    {
+      "ablation_id": "ABL-008",
+      "description": "No regularization",
+      "soh_mae_pp": 0.5222259521484375,
+      "soc_mae_pp": 0.25046763960269386,
+      "rul_mae_cycles": NaN,
+      "physics_violation_rate": 0.0,
+      "n_params": 94344
+    },
+    {
+      "ablation_id": "ABL-009",
+      "description": "No multitask heads",
+      "soh_mae_pp": 0.4771411895751953,
+      "soc_mae_pp": 0.39454607069489656,
+      "rul_mae_cycles": NaN,
+      "physics_violation_rate": 0.0,
+      "n_params": 94344
+    },
+    {
+      "ablation_id": "ABL-010",
+      "description": "No uncertainty heads",
+      "soh_mae_pp": 0.6417087554931641,
+      "soc_mae_pp": 0.33773181140420133,
+      "rul_mae_cycles": NaN,
+      "physics_violation_rate": 0.0,
+      "n_params": 94149
+    }
+  ]
+}

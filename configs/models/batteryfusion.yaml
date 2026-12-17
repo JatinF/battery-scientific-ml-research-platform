@@ -1,0 +1,30 @@
+model:
+  name: "batteryfusion"
+  input_dim: 12
+  condition_dim: 4
+  physics_dim: 5
+  d_model: 64
+  n_heads: 4
+  n_layers: 2
+  dropout: 0.1
+  use_attention: true
+  use_physics_encoder: true
+  use_cross_attention: true
+  use_physics_residual: true
+  use_multitask: true
+  use_uncertainty: true
+training:
+  epochs: 25
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  grad_clip_norm: 1.0
+  early_stopping_patience: 6
+  seeds: [42, 43, 44, 45, 46]
+physics_loss:
+  enabled: true
+  lambda_voltage: 0.25
+  lambda_conservation: 0.20
+  lambda_degradation: 0.15
+  lambda_bounds: 0.30
+  lambda_regularization: 0.0001

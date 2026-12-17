@@ -1,0 +1,172 @@
+{
+  "timestamp_utc": "2026-12-17T06:52:00.807078+00:00",
+  "provenance": "physics_simulated",
+  "dataset_name": "pybamm_thevenin_sim",
+  "n_records": 320,
+  "n_cells": 8,
+  "split_strategy": "cell_level_holdout",
+  "epochs": 8,
+  "results": [
+    {
+      "model": "persistence",
+      "family": "classical",
+      "soh_mae_pp": 2.3671960830688477,
+      "rul_mae_cycles": null,
+      "soc_mae_pp": null,
+      "physics_violation_rate": null,
+      "n_params": 12,
+      "seeds": [
+        42,
+        43
+      ]
+    },
+    {
+      "model": "linear_regression",
+      "family": "classical",
+      "soh_mae_pp": 0.00023641586303710938,
+      "rul_mae_cycles": null,
+      "soc_mae_pp": null,
+      "physics_violation_rate": null,
+      "n_params": 12,
+      "seeds": [
+        42,
+        43
+      ]
+    },
+    {
+      "model": "ridge",
+      "family": "classical",
+      "soh_mae_pp": 0.05059404373168945,
+      "rul_mae_cycles": null,
+      "soc_mae_pp": null,
+      "physics_violation_rate": null,
+      "n_params": 12,
+      "seeds": [
+        42,
+        43
+      ]
+    },
+    {
+      "model": "elastic_net",
+      "family": "classical",
+      "soh_mae_pp": 0.13667049407958984,
+      "rul_mae_cycles": null,
+      "soc_mae_pp": null,
+      "physics_violation_rate": null,
+      "n_params": 12,
+      "seeds": [
+        42,
+        43
+      ]
+    },
+    {
+      "model": "random_forest",
+      "family": "classical",
+      "soh_mae_pp": 0.06656150817871094,
+      "rul_mae_cycles": null,
+      "soc_mae_pp": null,
+      "physics_violation_rate": null,
+      "n_params": 12,
+      "seeds": [
+        42,
+        43
+      ]
+    },
+    {
+      "model": "lstm",
+      "family": "deep_learning",
+      "soh_mae_pp": 90.035141569376,
+      "soc_mae_pp": 0.27900514313950364,
+      "rul_mae_cycles": NaN,
+      "physics_violation_rate": 0.5,
+      "coverage_90": null,
+      "n_params": 55555,
+      "latency_cpu_p50_ms": 0.4506000259425491,
+      "latency_cpu_p95_ms": 0.4780099581694231,
+      "seeds": [
+        42,
+        43
+      ]
+    },
+    {
+      "model": "gru",
+      "family": "deep_learning",
+      "soh_mae_pp": 90.94756262898446,
+      "soc_mae_pp": 0.08410875480622054,
+      "rul_mae_cycles": NaN,
+      "physics_violation_rate": 1.0,
+      "coverage_90": null,
+      "n_params": 42243,
+      "latency_cpu_p50_ms": 0.9643999801483005,
+      "latency_cpu_p95_ms": 1.1005699983797967,
+      "seeds": [
+        42,
+        43
+      ]
+    },
+    {
+      "model": "tcn",
+      "family": "deep_learning",
+      "soh_mae_pp": 92.16317118406295,
+      "soc_mae_pp": 0.1376573544926833,
+      "rul_mae_cycles": NaN,
+      "physics_violation_rate": 0.35625,
+      "coverage_90": null,
+      "n_params": 15747,
+      "latency_cpu_p50_ms": 0.3011499939020723,
+      "latency_cpu_p95_ms": 0.3413899801671505,
+      "seeds": [
+        42,
+        43
+      ]
+    },
+    {
+      "model": "transformer",
+      "family": "deep_learning",
+      "soh_mae_pp": 88.44863424003125,
+      "soc_mae_pp": 0.02021765033713984,
+      "rul_mae_cycles": NaN,
+      "physics_violation_rate": 0.5,
+      "coverage_90": null,
+      "n_params": 68099,
+      "latency_cpu_p50_ms": 0.9858000266831368,
+      "latency_cpu_p95_ms": 1.1175249877851456,
+      "seeds": [
+        42,
+        43
+      ]
+    },
+    {
+      "model": "pinn",
+      "family": "neural_physics",
+      "soh_mae_pp": 28.24167733192444,
+      "soc_mae_pp": 42.01626870632168,
+      "rul_mae_cycles": NaN,
+      "physics_violation_rate": 0.0,
+      "coverage_90": null,
+      "n_params": 5187,
+      "latency_cpu_p50_ms": 0.17744998331181705,
+      "latency_cpu_p95_ms": 0.3185550245689228,
+      "seeds": [
+        42,
+        43
+      ]
+    },
+    {
+      "model": "batteryfusion",
+      "family": "neural_physics",
+      "soh_mae_pp": 0.970461082458496,
+      "soc_mae_pp": 0.4695140490308135,
+      "rul_mae_cycles": NaN,
+      "physics_violation_rate": 0.0,
+      "coverage_90": 0.73125,
+      "n_params": 94344,
+      "latency_cpu_p50_ms": 1.5799500106368214,
+      "latency_cpu_p95_ms": 1.7991050001000986,
+      "seeds": [
+        42,
+        43
+      ]
+    }
+  ]
+}

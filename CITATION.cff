@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software or the BatteryFusion architecture in your research, please cite it as below."
+title: "battery-scientific-ml-research-platform: Scientific Machine Learning for Lithium-Ion Battery Intelligence"
+version: 0.1.0
+date-released: 2026-12-16
+license: MIT
+authors:
+  - name: "Battery Scientific ML Research Contributors"
+keywords:
+  - lithium-ion battery
+  - physics-informed neural networks
+  - temporal transformer
+  - BatteryFusion
+  - state of health
+  - remaining useful life
+  - electrochemical modeling
