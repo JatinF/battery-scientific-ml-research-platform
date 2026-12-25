@@ -7,6 +7,7 @@ baseline is executable in minimal environments without mocks.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
 
@@ -17,7 +18,7 @@ class TrainScaler:
     std: np.ndarray
 
     @classmethod
-    def fit(cls, X: np.ndarray) -> "TrainScaler":
+    def fit(cls, X: np.ndarray) -> TrainScaler:
         mean = np.mean(X, axis=0)
         std = np.std(X, axis=0)
         std = np.where(std < 1e-8, 1.0, std)
@@ -33,7 +34,7 @@ class PersistenceBaseline:
     def __init__(self) -> None:
         self.mean_y: float = 0.0
 
-    def fit(self, X: np.ndarray, y: np.ndarray) -> "PersistenceBaseline":
+    def fit(self, X: np.ndarray, y: np.ndarray) -> PersistenceBaseline:
         self.mean_y = float(np.nanmean(y))
         return self
 
@@ -50,7 +51,7 @@ class RidgeRegressionBaseline:
         self.weights: np.ndarray | None = None
         self.bias: float = 0.0
 
-    def fit(self, X: np.ndarray, y: np.ndarray) -> "RidgeRegressionBaseline":
+    def fit(self, X: np.ndarray, y: np.ndarray) -> RidgeRegressionBaseline:
         self.scaler = TrainScaler.fit(X)
         xs = self.scaler.transform(X)
         self.bias = float(np.mean(y))
@@ -76,7 +77,7 @@ class ElasticNetBaseline:
         self.weights: np.ndarray | None = None
         self.bias: float = 0.0
 
-    def fit(self, X: np.ndarray, y: np.ndarray) -> "ElasticNetBaseline":
+    def fit(self, X: np.ndarray, y: np.ndarray) -> ElasticNetBaseline:
         self.scaler = TrainScaler.fit(X)
         xs = self.scaler.transform(X)
         n, d = xs.shape
@@ -110,7 +111,7 @@ class RandomForestBaseline:
     def __init__(self, n_estimators: int = 25, seed: int = 42) -> None:
         self.n_estimators = n_estimators
         self.seed = seed
-        self._sk_model = None
+        self._sk_model: Any = None
         self._fallback_models: list[RidgeRegressionBaseline] = []
         self._centers: np.ndarray | None = None
         self._scaler: TrainScaler | None = None
@@ -120,14 +121,13 @@ class RandomForestBaseline:
         dists = np.sum((xs[:, None, :] - self._centers[None, :, :]) ** 2, axis=-1)
         return np.hstack([xs, np.exp(-dists / (2.0 * xs.shape[1]))])
 
-    def fit(self, X: np.ndarray, y: np.ndarray) -> "RandomForestBaseline":
+    def fit(self, X: np.ndarray, y: np.ndarray) -> RandomForestBaseline:
         try:
             from sklearn.ensemble import RandomForestRegressor  # type: ignore
 
-            self._sk_model = RandomForestRegressor(
-                n_estimators=self.n_estimators, random_state=self.seed
-            )
-            self._sk_model.fit(X, y)
+            forest = RandomForestRegressor(n_estimators=self.n_estimators, random_state=self.seed)
+            forest.fit(X, y)
+            self._sk_model = forest
             return self
         except ImportError:
             rng = np.random.default_rng(self.seed)
@@ -168,7 +168,7 @@ class GaussianProcessBaseline:
         d2 = np.sum((a[:, None, :] - b[None, :, :]) ** 2, axis=-1)
         return np.exp(-0.5 * d2 / (self.length_scale**2))
 
-    def fit(self, X: np.ndarray, y: np.ndarray) -> "GaussianProcessBaseline":
+    def fit(self, X: np.ndarray, y: np.ndarray) -> GaussianProcessBaseline:
         self.scaler = TrainScaler.fit(X)
         xs = self.scaler.transform(X)
         if len(xs) > 400:

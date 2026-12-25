@@ -7,6 +7,7 @@ never confused with measured experimental datasets (NASA, CALCE, MATR, HUST).
 from __future__ import annotations
 
 import importlib.util
+from typing import Any
 
 import numpy as np
 
@@ -20,7 +21,7 @@ def pybamm_available() -> bool:
     return importlib.util.find_spec("pybamm") is not None
 
 
-def run_pybamm_thevenin_discharge(c_rate: float = 1.0, ambient_temp_c: float = 25.0) -> dict[str, np.ndarray]:
+def run_pybamm_thevenin_discharge(c_rate: float = 1.0, ambient_temp_c: float = 25.0) -> dict[str, Any]:
     """Run PyBaMM's classical Thevenin ECM when pybamm is installed, else fallback to local 1-RC ECM."""
     if pybamm_available():
         import pybamm  # type: ignore

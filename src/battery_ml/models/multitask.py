@@ -5,7 +5,7 @@ from __future__ import annotations
 import importlib.util
 
 import torch
-import torch.nn as nn
+from torch import nn
 
 
 class MultitaskBatteryNet(nn.Module):

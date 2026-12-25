@@ -16,7 +16,7 @@ ablation studies (ABL-001 through ABL-010).
 from __future__ import annotations
 
 import torch
-import torch.nn as nn
+from torch import nn
 
 from battery_ml.config import BatteryFusionConfig
 from battery_ml.models.transformer import CyclePositionalEncoding
@@ -65,6 +65,7 @@ class BatteryFusion(nn.Module):
             nn.Dropout(self.cfg.dropout),
         )
 
+        self.cross_attn: nn.MultiheadAttention | None
         if self.cfg.use_cross_attention:
             self.cross_attn = nn.MultiheadAttention(
                 embed_dim=d,

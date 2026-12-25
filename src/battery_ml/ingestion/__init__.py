@@ -19,12 +19,12 @@ from battery_ml.ingestion.schema_validation import (
 )
 
 __all__ = [
-    "BatteryCycleRecord",
     "CALCE_DOWNLOAD_INSTRUCTIONS",
-    "DataProvenanceKind",
-    "DatasetManifest",
     "MATR_DOWNLOAD_INSTRUCTIONS",
     "NASA_DOWNLOAD_INSTRUCTIONS",
+    "BatteryCycleRecord",
+    "DataProvenanceKind",
+    "DatasetManifest",
     "build_nasa_manifest",
     "compute_file_sha256",
     "load_calce_csv",

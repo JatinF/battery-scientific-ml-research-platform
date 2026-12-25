@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 import numpy as np
 import torch
-import torch.nn as nn
+from torch import nn
 
 from battery_ml.config import PhysicsLossConfig, TrainingConfig
 from battery_ml.models.baselines.classical import TrainScaler
@@ -27,7 +27,7 @@ class SequenceScalers:
     phys_scaler: TrainScaler
 
     @classmethod
-    def fit(cls, x_seq: np.ndarray, cond: np.ndarray, phys: np.ndarray) -> "SequenceScalers":
+    def fit(cls, x_seq: np.ndarray, cond: np.ndarray, phys: np.ndarray) -> SequenceScalers:
         flat_x = x_seq.reshape(-1, x_seq.shape[-1])
         return cls(
             x_scaler=TrainScaler.fit(flat_x),

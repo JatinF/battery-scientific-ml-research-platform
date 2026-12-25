@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 from datetime import datetime, timezone
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -142,10 +143,10 @@ def run_benchmark_suite(
                 mc = mc_dropout_predict(model, xt, ct, pt, n_samples=10)
                 covs.append(uncertainty_metrics(seq["y_soh"][test_idx], mc["soh_mean"], mc["soh_std"])["coverage_90"])
                 latency = measure_inference_latency_ms(
-                    lambda: model(xt[:1], ct[:1], pt[:1]), n_runs=20
+                    partial(model, xt[:1], ct[:1], pt[:1]), n_runs=20
                 )
             else:
-                latency = measure_inference_latency_ms(lambda: model(xt[:1]), n_runs=20)
+                latency = measure_inference_latency_ms(partial(model, xt[:1]), n_runs=20)
 
         results.append(
             {
@@ -187,7 +188,7 @@ def run_ablation_suite(
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
 
-    ablation_defs = [
+    ablation_defs: list[tuple[str, str, dict[str, Any], bool, list[str] | None]] = [
         ("FULL", "Full BatteryFusion", {}, True, None),
         ("ABL-001", "No physics loss", {}, False, None),
         ("ABL-002", "No attention mechanism", {"use_attention": False}, True, None),
@@ -208,7 +209,7 @@ def run_ablation_suite(
         assert_no_cell_leakage(seq["cell_ids"], tr, va, te)
 
         cfg = BatteryFusionConfig(input_dim=tab.X.shape[1], **overrides)
-        model = BatteryFusion(cfg)
+        model: torch.nn.Module = BatteryFusion(cfg)
         train_cfg = TrainingConfig(
             epochs=epochs,
             batch_size=32,
@@ -244,7 +245,7 @@ def run_ablation_suite(
                 "physics_violation_rate": compute_physics_violation_rate(soc_p, soh_p, rul_p)[
                     "any_violation_rate"
                 ],
-                "n_params": model.count_parameters(),
+                "n_params": sum(p.numel() for p in model.parameters() if p.requires_grad),
             }
         )
 

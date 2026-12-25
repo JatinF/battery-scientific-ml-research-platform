@@ -5,11 +5,13 @@ from __future__ import annotations
 import math
 
 import torch
-import torch.nn as nn
+from torch import nn
 
 
 class CyclePositionalEncoding(nn.Module):
     """Sinusoidal time/cycle-aware positional encoding."""
+
+    pe: torch.Tensor
 
     def __init__(self, d_model: int, max_len: int = 512) -> None:
         super().__init__()

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import numpy as np
 import torch
-import torch.nn as nn
+from torch import nn
 
 from battery_ml.config import PhysicsLossConfig
 from battery_ml.physics.charge_conservation import charge_conservation_residual
